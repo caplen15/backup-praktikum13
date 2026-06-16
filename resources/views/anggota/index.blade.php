@@ -1,7 +1,7 @@
 @extends('layouts.app')
- 
+
 @section('title', 'Daftar Anggota')
- 
+
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h1>
@@ -12,7 +12,7 @@
         <i class="bi bi-plus-circle"></i> Tambah Anggota
     </a>
 </div>
- 
+
 {{-- Statistik --}}
 <div class="row mb-4">
     <div class="col-md-4">
@@ -55,7 +55,7 @@
         </div>
     </div>
 </div>
- 
+
 {{-- Tabel Anggota --}}
 <div class="card">
     <div class="card-body">
@@ -75,63 +75,69 @@
                 </thead>
                 <tbody>
                     @forelse ($anggotas as $anggota)
-                        <tr>
-                            <td>{{ $loop->iteration }}</td>
-                            <td>
-                                <code>{{ $anggota->kode_anggota }}</code>
-                            </td>
-                            <td>
-                                <strong>{{ $anggota->nama }}</strong>
-                            </td>
-                            <td>
-                                <i class="bi bi-envelope"></i>
-                                {{ $anggota->email }}
-                            </td>
-                            <td>
-                                <i class="bi bi-telephone"></i>
-                                {{ $anggota->telepon }}
-                            </td>
-                            <td>
-                                @if ($anggota->jenis_kelamin == 'Laki-laki')
-                                    <i class="bi bi-gender-male text-primary"></i>
-                                @else
-                                    <i class="bi bi-gender-female text-danger"></i>
-                                @endif
-                                {{ $anggota->jenis_kelamin }}
-                            </td>
-                            <td>
-                                @if ($anggota->status == 'Aktif')
-                                    <span class="badge bg-success">
-                                        <i class="bi bi-check-circle"></i> Aktif
-                                    </span>
-                                @else
-                                    <span class="badge bg-secondary">
-                                        <i class="bi bi-x-circle"></i> Nonaktif
-                                    </span>
-                                @endif
-                            </td>
-                            <td>
-                                <div class="btn-group" role="group">
-                                    <a href="{{ route('anggota.show', $anggota->id) }}" 
-                                       class="btn btn-sm btn-info text-white"
-                                       title="Detail">
-                                        <i class="bi bi-eye"></i>
-                                    </a>
-                                    <a href="{{ route('anggota.edit', $anggota->id) }}" 
-                                       class="btn btn-sm btn-warning"
-                                       title="Edit">
-                                        <i class="bi bi-pencil"></i>
-                                    </a>
-                                </div>
-                            </td>
-                        </tr>
+                    <tr>
+                        <td>{{ $loop->iteration }}</td>
+                        <td>
+                            <code>{{ $anggota->kode_anggota }}</code>
+                        </td>
+                        <td>
+                            <strong>{{ $anggota->nama }}</strong>
+                        </td>
+                        <td>
+                            <i class="bi bi-envelope"></i>
+                            {{ $anggota->email }}
+                        </td>
+                        <td>
+                            <i class="bi bi-telephone"></i>
+                            {{ $anggota->telepon }}
+                        </td>
+                        <td>
+                            @if ($anggota->jenis_kelamin == 'Laki-laki')
+                            <i class="bi bi-gender-male text-primary"></i>
+                            @else
+                            <i class="bi bi-gender-female text-danger"></i>
+                            @endif
+                            {{ $anggota->jenis_kelamin }}
+                        </td>
+                        <td>
+                            @if ($anggota->status == 'Aktif')
+                            <span class="badge bg-success">
+                                <i class="bi bi-check-circle"></i> Aktif
+                            </span>
+                            @else
+                            <span class="badge bg-secondary">
+                                <i class="bi bi-x-circle"></i> Nonaktif
+                            </span>
+                            @endif
+                        </td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <a href="{{ route('anggota.show', $anggota->id) }}"
+                                    class="btn btn-sm btn-info text-white"
+                                    title="Detail">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a href="{{ route('anggota.edit', $anggota->id) }}"
+                                    class="btn btn-sm btn-warning"
+                                    title="Edit">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <form action="{{ route('anggota.destroy', $anggota->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-danger w-100">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                            </div>
+                        </td>
+                    </tr>
                     @empty
-                        <tr>
-                            <td colspan="8" class="text-center text-muted">
-                                <i class="bi bi-inbox"></i>
-                                Tidak ada data anggota
-                            </td>
-                        </tr>
+                    <tr>
+                        <td colspan="8" class="text-center text-muted">
+                            <i class="bi bi-inbox"></i>
+                            Tidak ada data anggota
+                        </td>
+                    </tr>
                     @endforelse
                 </tbody>
             </table>
